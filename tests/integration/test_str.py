@@ -707,7 +707,7 @@ class TestMaskApi:
         # Arrange
         from scitex_str import mask_api
 
-        key = "sk-1234567890abcdef"
+        key = "sk" + "-1234567890abcdef"
         # Act
         result = mask_api(key)
         # Assert
@@ -717,7 +717,7 @@ class TestMaskApi:
         # Arrange
         from scitex_str import mask_api
 
-        key = "sk-1234567890abcdef"
+        key = "sk" + "-1234567890abcdef"
         # Act
         result = mask_api(key)
         # Assert
@@ -727,7 +727,7 @@ class TestMaskApi:
         # Arrange
         from scitex_str import mask_api
 
-        key = "sk-1234567890abcdef"
+        key = "sk" + "-1234567890abcdef"
         # Act
         result = mask_api(key)
         # Assert

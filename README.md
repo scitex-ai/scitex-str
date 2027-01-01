@@ -60,7 +60,7 @@ scitex_str/
 │   ├── _printc.py / _print_block.py / _print_debug.py
 │   └── ...
 ├── _mask/                                           # sanitization
-│   ├── _mask_api.py / _mask_api_key.py
+│   ├── _mask_api.py
 │   └── ...
 ├── _case/                                           # case transforms
 │   ├── _title_case.py / _decapitalize.py
@@ -78,7 +78,7 @@ flowchart LR
     Tmpl[Template parsing] --> C[parse / grep / search / replace]
     Fmt[Numeric formatting] --> D[readable_bytes<br/>factor_out_digits]
     Plot[Plot text] --> E[format_plot_text]
-    Sanit[Sanitization] --> F[mask_api_key]
+    Sanit[Sanitization] --> F[mask_api]
 ```
 
 <p align="center"><sub><b>Figure 1.</b> Module layout. Each helper is a single-file leaf — boring on purpose, consistent across 33 ecosystem packages.</sub></p>
@@ -116,7 +116,7 @@ ss.factor_out_digits([1000, 2000, 3000])
 ss.grep(pattern, lines)
 ss.search(...)
 ss.replace(...)
-ss.mask_api_key("sk-...")
+ss.mask_api("sk-...")
 ss.remove_ansi(text)
 ss.squeeze_space("a  b   c")            # "a b c"
 ss.title_case("hello world")
@@ -145,7 +145,7 @@ ss.parse("./data/Patient_23/Hour_12",
 ss.readable_bytes(1_500_000)               # → "1.43 MB"
 
 # 5) Mask credentials before logging
-ss.mask_api_key("sk-abcdef1234567890")     # → "sk-***7890"
+ss.mask_api("sk-abcdef1234567890")         # → "sk****90"
 ```
 
 ```mermaid
@@ -154,7 +154,7 @@ flowchart LR
     B -- bytes --> RB[readable_bytes]
     B -- path --> P[parse]
     B -- math --> L[safe_to_latex_style]
-    B -- secret --> M[mask_api_key]
+    B -- secret --> M[mask_api]
     B -- log line --> PC[printc]
     RB --> O[Pretty output]
     P --> O

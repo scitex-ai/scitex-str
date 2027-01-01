@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._plot._factor_out_digits &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._plot._factor_out_digits &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -129,10 +133,10 @@
   <h1>Source code for scitex_str._plot._factor_out_digits</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2025-06-04 11:05:00 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2025-06-04 11:05:00 (ywatanabe)"</span>
 <span class="c1"># File: ./src/scitex/str/_factor_out_digits.py</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Functionality:</span>
 <span class="sd">    Factor out common powers of 10 from numerical data for cleaner axis labels</span>
 <span class="sd">Input:</span>
@@ -141,11 +145,12 @@
 <span class="sd">    Factored values and the common factor for display</span>
 <span class="sd">Prerequisites:</span>
 <span class="sd">    numpy</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_dev</span><span class="w"> </span><span class="kn">import</span> <span class="n">try_import_optional</span>
 
 
 <div class="viewcode-block" id="factor_out_digits">
@@ -157,7 +162,7 @@
     <span class="n">return_latex</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">return_unicode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Factor out common powers of 10 from numerical values for cleaner scientific notation.</span>
 
 <span class="sd">    Parameters</span>
@@ -181,14 +186,14 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; factor_out_digits([1000, 2000, 3000])</span>
-<span class="sd">    ([1.0, 2.0, 3.0], &#39;$\\times 10^{3}$&#39;)</span>
+<span class="sd">    ([1.0, 2.0, 3.0], '$\\times 10^{3}$')</span>
 
 <span class="sd">    &gt;&gt;&gt; factor_out_digits([0.001, 0.002, 0.003])</span>
-<span class="sd">    ([1.0, 2.0, 3.0], &#39;$\\times 10^{-3}$&#39;)</span>
+<span class="sd">    ([1.0, 2.0, 3.0], '$\\times 10^{-3}$')</span>
 
 <span class="sd">    &gt;&gt;&gt; factor_out_digits([1.5e6, 2.3e6, 4.1e6])</span>
-<span class="sd">    ([1.5, 2.3, 4.1], &#39;$\\times 10^{6}$&#39;)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    ([1.5, 2.3, 4.1], '$\\times 10^{6}$')</span>
+<span class="sd">    """</span>
     <span class="c1"># Convert to numpy array for easier processing</span>
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
         <span class="n">values_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">values</span><span class="p">])</span>
@@ -200,7 +205,7 @@
     <span class="c1"># Remove zeros and handle special cases</span>
     <span class="n">non_zero_values</span> <span class="o">=</span> <span class="n">values_array</span><span class="p">[</span><span class="n">values_array</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">non_zero_values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">values</span><span class="p">,</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">values</span><span class="p">,</span> <span class="s2">""</span>
 
     <span class="c1"># Find the common order of magnitude</span>
     <span class="n">log_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">non_zero_values</span><span class="p">))</span>
@@ -208,7 +213,7 @@
 
     <span class="c1"># Only factor out if the power is significant enough</span>
     <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">common_power</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">min_factor_power</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">values</span><span class="p">,</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">values</span><span class="p">,</span> <span class="s2">""</span>
 
     <span class="c1"># Calculate factored values</span>
     <span class="n">factor</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="n">common_power</span>
@@ -235,14 +240,14 @@
 <a class="viewcode-back" href="../../../api/scitex_str.html#scitex_str.auto_factor_axis">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">auto_factor_axis</span><span class="p">(</span>
     <span class="n">ax</span><span class="p">,</span>
-    <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;both&quot;</span><span class="p">,</span>
+    <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"both"</span><span class="p">,</span>
     <span class="n">precision</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">min_factor_power</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
     <span class="n">return_latex</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">return_unicode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">label_offset</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">),</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Automatically factor out common powers of 10 from axis tick labels.</span>
 
 <span class="sd">    Parameters</span>
@@ -250,7 +255,7 @@
 <span class="sd">    ax : matplotlib.axes.Axes</span>
 <span class="sd">        The axes object to modify</span>
 <span class="sd">    axis : str, optional</span>
-<span class="sd">        Which axis to factor (&#39;x&#39;, &#39;y&#39;, or &#39;both&#39;), by default &#39;both&#39;</span>
+<span class="sd">        Which axis to factor ('x', 'y', or 'both'), by default 'both'</span>
 <span class="sd">    precision : int, optional</span>
 <span class="sd">        Number of decimal places in factored values, by default 2</span>
 <span class="sd">    min_factor_power : int, optional</span>
@@ -267,12 +272,12 @@
 <span class="sd">    &gt;&gt;&gt; import matplotlib.pyplot as plt</span>
 <span class="sd">    &gt;&gt;&gt; fig, ax = plt.subplots()</span>
 <span class="sd">    &gt;&gt;&gt; ax.plot([1000, 2000, 3000], [0.001, 0.002, 0.003])</span>
-<span class="sd">    &gt;&gt;&gt; auto_factor_axis(ax, axis=&#39;both&#39;)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;both&quot;</span><span class="p">]:</span>
+<span class="sd">    &gt;&gt;&gt; auto_factor_axis(ax, axis='both')</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"both"</span><span class="p">]:</span>
         <span class="n">_factor_single_axis</span><span class="p">(</span>
             <span class="n">ax</span><span class="p">,</span>
-            <span class="s2">&quot;x&quot;</span><span class="p">,</span>
+            <span class="s2">"x"</span><span class="p">,</span>
             <span class="n">precision</span><span class="p">,</span>
             <span class="n">min_factor_power</span><span class="p">,</span>
             <span class="n">return_latex</span><span class="p">,</span>
@@ -280,10 +285,10 @@
             <span class="n">label_offset</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;both&quot;</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"both"</span><span class="p">]:</span>
         <span class="n">_factor_single_axis</span><span class="p">(</span>
             <span class="n">ax</span><span class="p">,</span>
-            <span class="s2">&quot;y&quot;</span><span class="p">,</span>
+            <span class="s2">"y"</span><span class="p">,</span>
             <span class="n">precision</span><span class="p">,</span>
             <span class="n">min_factor_power</span><span class="p">,</span>
             <span class="n">return_latex</span><span class="p">,</span>
@@ -302,9 +307,9 @@
     <span class="n">return_unicode</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="n">label_offset</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Factor out digits from a single axis.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Factor out digits from a single axis."""</span>
     <span class="c1"># Get current tick values</span>
-    <span class="k">if</span> <span class="n">axis_name</span> <span class="o">==</span> <span class="s2">&quot;x&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">axis_name</span> <span class="o">==</span> <span class="s2">"x"</span><span class="p">:</span>
         <span class="n">tick_values</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_xticks</span><span class="p">()</span>
         <span class="n">set_ticks</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span>
         <span class="n">set_ticklabels</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span>
@@ -323,7 +328,7 @@
     <span class="c1"># Apply factored labels if factor was found</span>
     <span class="k">if</span> <span class="n">factor_string</span><span class="p">:</span>
         <span class="n">set_ticks</span><span class="p">(</span><span class="n">tick_values</span><span class="p">)</span>
-        <span class="n">set_ticklabels</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">val</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">precision</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">factored_ticks</span><span class="p">])</span>
+        <span class="n">set_ticklabels</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">val</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">precision</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">factored_ticks</span><span class="p">])</span>
 
         <span class="c1"># Add factor label</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
@@ -331,15 +336,15 @@
             <span class="n">label_y</span><span class="p">,</span>
             <span class="n">factor_string</span><span class="p">,</span>
             <span class="n">transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">,</span>
-            <span class="n">fontsize</span><span class="o">=</span><span class="s2">&quot;small&quot;</span><span class="p">,</span>
-            <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">&quot;round,pad=0.3&quot;</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="s2">"small"</span><span class="p">,</span>
+            <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.3"</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span>
         <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_format_factor_string</span><span class="p">(</span>
     <span class="n">power</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">latex</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">unicode_sup</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Format the factor string for display.</span>
 
 <span class="sd">    Parameters</span>
@@ -355,30 +360,30 @@
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
 <span class="sd">        Formatted factor string</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">latex</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;$</span><span class="se">\\</span><span class="s2">times 10^</span><span class="se">{{</span><span class="si">{</span><span class="n">power</span><span class="si">}</span><span class="se">}}</span><span class="s2">$&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"$</span><span class="se">\\</span><span class="s2">times 10^</span><span class="se">{{</span><span class="si">{</span><span class="n">power</span><span class="si">}</span><span class="se">}}</span><span class="s2">$"</span>
     <span class="k">elif</span> <span class="n">unicode_sup</span><span class="p">:</span>
         <span class="c1"># Unicode superscript mapping</span>
         <span class="n">superscripts</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="s2">&quot;⁰&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="s2">&quot;¹&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;2&quot;</span><span class="p">:</span> <span class="s2">&quot;²&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;3&quot;</span><span class="p">:</span> <span class="s2">&quot;³&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;4&quot;</span><span class="p">:</span> <span class="s2">&quot;⁴&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;5&quot;</span><span class="p">:</span> <span class="s2">&quot;⁵&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;6&quot;</span><span class="p">:</span> <span class="s2">&quot;⁶&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;7&quot;</span><span class="p">:</span> <span class="s2">&quot;⁷&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;8&quot;</span><span class="p">:</span> <span class="s2">&quot;⁸&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;9&quot;</span><span class="p">:</span> <span class="s2">&quot;⁹&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;-&quot;</span><span class="p">:</span> <span class="s2">&quot;⁻&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;+&quot;</span><span class="p">:</span> <span class="s2">&quot;⁺&quot;</span><span class="p">,</span>
+            <span class="s2">"0"</span><span class="p">:</span> <span class="s2">"⁰"</span><span class="p">,</span>
+            <span class="s2">"1"</span><span class="p">:</span> <span class="s2">"¹"</span><span class="p">,</span>
+            <span class="s2">"2"</span><span class="p">:</span> <span class="s2">"²"</span><span class="p">,</span>
+            <span class="s2">"3"</span><span class="p">:</span> <span class="s2">"³"</span><span class="p">,</span>
+            <span class="s2">"4"</span><span class="p">:</span> <span class="s2">"⁴"</span><span class="p">,</span>
+            <span class="s2">"5"</span><span class="p">:</span> <span class="s2">"⁵"</span><span class="p">,</span>
+            <span class="s2">"6"</span><span class="p">:</span> <span class="s2">"⁶"</span><span class="p">,</span>
+            <span class="s2">"7"</span><span class="p">:</span> <span class="s2">"⁷"</span><span class="p">,</span>
+            <span class="s2">"8"</span><span class="p">:</span> <span class="s2">"⁸"</span><span class="p">,</span>
+            <span class="s2">"9"</span><span class="p">:</span> <span class="s2">"⁹"</span><span class="p">,</span>
+            <span class="s2">"-"</span><span class="p">:</span> <span class="s2">"⁻"</span><span class="p">,</span>
+            <span class="s2">"+"</span><span class="p">:</span> <span class="s2">"⁺"</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="n">power_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">power</span><span class="p">)</span>
-        <span class="n">unicode_power</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">superscripts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">char</span><span class="p">)</span> <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">power_str</span><span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;×10</span><span class="si">{</span><span class="n">unicode_power</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">unicode_power</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">superscripts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">char</span><span class="p">)</span> <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">power_str</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"×10</span><span class="si">{</span><span class="n">unicode_power</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;×10^</span><span class="si">{</span><span class="n">power</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"×10^</span><span class="si">{</span><span class="n">power</span><span class="si">}</span><span class="s2">"</span>
 
 
 <div class="viewcode-block" id="smart_tick_formatter">
@@ -391,7 +396,7 @@
     <span class="n">min_factor_power</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
     <span class="n">return_latex</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Smart tick formatter that combines nice tick selection with factor-out-digits.</span>
 
 <span class="sd">    Parameters</span>
@@ -417,14 +422,23 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; smart_tick_formatter([1000, 1500, 2000, 2500, 3000])</span>
-<span class="sd">    ([1000, 1500, 2000, 2500, 3000], [&#39;1.0&#39;, &#39;1.5&#39;, &#39;2.0&#39;, &#39;2.5&#39;, &#39;3.0&#39;], &#39;$\\times 10^{3}$&#39;)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    ([1000, 1500, 2000, 2500, 3000], ['1.0', '1.5', '2.0', '2.5', '3.0'], '$\\times 10^{3}$')</span>
+<span class="sd">    """</span>
     <span class="n">values_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
 
-    <span class="c1"># Create nice tick positions</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxNLocator</span>
-
-    <span class="n">locator</span> <span class="o">=</span> <span class="n">MaxNLocator</span><span class="p">(</span><span class="n">nbins</span><span class="o">=</span><span class="n">max_ticks</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="s2">&quot;both&quot;</span><span class="p">)</span>
+    <span class="c1"># Nice tick positions come from matplotlib's MaxNLocator, an optional</span>
+    <span class="c1"># `[all]` dep gated by try_import_optional. Tick selection IS this</span>
+    <span class="c1"># function's job, so a lean install fails loudly with the install hint</span>
+    <span class="c1"># instead of silently returning differently-placed ticks.</span>
+    <span class="n">MaxNLocator</span> <span class="o">=</span> <span class="n">try_import_optional</span><span class="p">(</span>
+        <span class="s2">"matplotlib.ticker"</span><span class="p">,</span> <span class="s2">"MaxNLocator"</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">pkg</span><span class="o">=</span><span class="s2">"scitex-str"</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">MaxNLocator</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+            <span class="s2">"smart_tick_formatter requires matplotlib; "</span>
+            <span class="s2">"install it with: pip install 'scitex-str[all]'"</span>
+        <span class="p">)</span>
+    <span class="n">locator</span> <span class="o">=</span> <span class="n">MaxNLocator</span><span class="p">(</span><span class="n">nbins</span><span class="o">=</span><span class="n">max_ticks</span><span class="p">,</span> <span class="n">prune</span><span class="o">=</span><span class="s2">"both"</span><span class="p">)</span>
     <span class="n">tick_positions</span> <span class="o">=</span> <span class="n">locator</span><span class="o">.</span><span class="n">tick_values</span><span class="p">(</span><span class="n">values_array</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">values_array</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
 
     <span class="c1"># Factor out common digits if requested</span>
@@ -433,13 +447,13 @@
             <span class="n">tick_positions</span><span class="p">,</span> <span class="n">precision</span><span class="p">,</span> <span class="n">min_factor_power</span><span class="p">,</span> <span class="n">return_latex</span>
         <span class="p">)</span>
         <span class="n">tick_labels</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">val</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">precision</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">factored_ticks</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">val</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">precision</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"0"</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">factored_ticks</span>
         <span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">tick_labels</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">val</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">precision</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">tick_positions</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">val</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">precision</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"0"</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">tick_positions</span>
         <span class="p">]</span>
-        <span class="n">factor_string</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">factor_string</span> <span class="o">=</span> <span class="s2">""</span>
 
     <span class="k">return</span> <span class="n">tick_positions</span><span class="p">,</span> <span class="n">tick_labels</span><span class="p">,</span> <span class="n">factor_string</span></div>
 

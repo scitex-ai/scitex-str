@@ -120,7 +120,7 @@ ss.factor_out_digits([1000, 2000, 3000])
 ss.grep(lines, "trial")
 ss.search(["trial"], lines)
 ss.replace("{unit}", {"unit": "ms"})
-ss.mask_api("sk-...")
+ss.mask_api("abc123")                  # "****"
 ss.remove_ansi(text)
 ss.squeeze_spaces("a  b   c")
 ss.title_case("hello world")
@@ -149,7 +149,8 @@ ss.parse("./data/Patient_23/Hour_12",
 ss.readable_bytes(1_500_000)               # → "1.43 MB"
 
 # 5) Mask credentials before logging
-ss.mask_api("sk-abcdef1234567890")         # → "sk****90"
+ss.mask_api("abcdefghijklmnopqrstuvwxyz012345")  # "abcd****2345"
+ss.mask_api("abc123")                             # "****"
 ```
 
 ```mermaid

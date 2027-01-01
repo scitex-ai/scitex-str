@@ -51,7 +51,8 @@ hit     = search(r"v(\d+)", "release v42")    # -> "42"
 ```python
 from scitex_str import mask_api
 
-safe = mask_api("sk-1234567890abcdef")        # "sk****ef"
+safe = mask_api("abcdefghijklmnopqrstuvwxyz012345")  # "abcd****2345"
+short = mask_api("abc123")                            # "****"
 ```
 
 ## Next

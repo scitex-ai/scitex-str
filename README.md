@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://scitex.ai">
-    <img src="docs/scitex-logo-blue-cropped.png" alt="SciTeX" width="400">
+    <img src="docs/scitex-icon-navy-inverted.png" alt="SciTeX" width="80">
   </a>
 </p>
 
@@ -91,34 +91,38 @@ flowchart LR
 <br>
 
 ```python
+from scitex_str import axis_label
+
+print(axis_label("reaction_time", "ms"))
+```
+
+It prints:
+
+```text
+Reaction Time (ms)
+```
+
+### More functions
+
+```python
 import scitex_str as ss
 
-# LaTeX-style formatting (with safe fallback)
-ss.to_latex_style("theta")              # r"$\theta$"
-ss.safe_to_latex_style("unknown")       # "unknown" (no error)
-
-# Colored terminal output
-ss.printc("Success!", color="green")
-ss.ct("Warning", color="yellow")        # returns colored string
-
-# Parse structured paths
-ss.parse("./data/Patient_23/Hour_12",
-         "./data/Patient_{id}/Hour_{hour}")  # {'id': 23, 'hour': 12}
-
-# Plot text formatting
-ss.format_plot_text("amplitude_mv")     # "Amplitude [mV]"
-
-# Numeric formatting
-ss.readable_bytes(1_500_000)            # "1.43 MB"
+ss.to_latex_style("theta")
+ss.safe_to_latex_style("unknown")
+ss.printc("Success!", c="green")
+ss.ct("Warning", c="yellow")
+ss.parse("./data/Sample_23/Hour_12", "./data/Sample_{id}/Hour_{hour}")
+ss.format_plot_text("amplitude_mv")
+ss.readable_bytes(1_500_000)            # "1.4 MiB"
 ss.factor_out_digits([1000, 2000, 3000])
 
-# Misc
-ss.grep(pattern, lines)
-ss.search(...)
-ss.replace(...)
+# text: an ANSI-colored string; lines: a list of strings to search.
+ss.grep(lines, "trial")
+ss.search(["trial"], lines)
+ss.replace("{unit}", {"unit": "ms"})
 ss.mask_api("sk-...")
 ss.remove_ansi(text)
-ss.squeeze_space("a  b   c")            # "a b c"
+ss.squeeze_spaces("a  b   c")
 ss.title_case("hello world")
 ss.decapitalize("Hello")
 ```
@@ -172,7 +176,7 @@ flowchart LR
 the umbrella with `pip install scitex[str]` to use as
 `scitex.str` (Python) or `scitex str ...` (CLI).
 
->Four Freedoms for Research
+>Four Freedoms for Scientific Research
 >
 >0. The freedom to **run** your research anywhere — your machine, your terms.
 >1. The freedom to **study** how every step works — from raw data to final manuscript.

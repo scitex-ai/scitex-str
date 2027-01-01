@@ -7,6 +7,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.15] - 2027-01-02
+
 - `mask_api`: short keys are hidden too.
 - Test: configure subprocess coverage via coverage.py `patch = ["subprocess"]`; conftest no longer writes `.pth` files into site-packages or overwrites caller-owned coverage environment variables.
 

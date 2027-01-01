@@ -74,7 +74,7 @@ group), `parse` (named groups), `replace` (regex replace with helpers).
 |---|---|
 | `clean_path(p)` | Normalize a path string |
 | `decapitalize(s)` | Lower the first letter |
-| `mask_api(key)` | Mask all but a few chars of an API key |
+| `mask_api(key)` | Fully mask keys shorter than 16 chars and limit what longer keys show |
 | `readable_bytes(n)` | "1.2 MB" formatting |
 | `squeeze_spaces(s)` | Collapse runs of whitespace |
 | `title_case(s)` | Title-case respecting acronyms |

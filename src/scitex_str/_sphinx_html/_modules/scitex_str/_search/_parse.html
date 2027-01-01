@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._search._parse &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._search._parse &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -129,8 +133,7 @@
   <h1>Source code for scitex_str._search._parse</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Timestamp: &quot;2025-07-16 10:14:44 (ywatanabe)&quot;</span>
-<span class="c1"># File: /ssh:sp:/home/ywatanabe/proj/scitex_repo/src/scitex/str/_parse.py</span>
+<span class="c1"># Timestamp: "2025-07-16 10:14:44 (ywatanabe)"</span>
 <span class="c1"># ----------------------------------------</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
@@ -141,7 +144,12 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Union</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">scitex_logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">slogging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scitex_dict</span><span class="w"> </span><span class="kn">import</span> <span class="n">DotDict</span> <span class="k">as</span> <span class="n">_DotDict</span>
+
+<span class="c1"># PS-220: demo output in the __main__ block below goes through the</span>
+<span class="c1"># scitex-logging plain console (stdout) instead of builtin print.</span>
+<span class="n">console</span> <span class="o">=</span> <span class="n">slogging</span><span class="o">.</span><span class="n">getPlainConsole</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="parse">
@@ -149,7 +157,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span>
     <span class="n">string_or_fstring</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">fstring_or_string</span><span class="p">:</span> <span class="nb">str</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Bidirectional parser that attempts parsing in both directions.</span>
 
 <span class="sd">    Parameters</span>
@@ -172,13 +180,13 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; # Forward parsing</span>
-<span class="sd">    &gt;&gt;&gt; parse(&quot;./data/Patient_23_002&quot;, &quot;./data/Patient_{id}&quot;)</span>
-<span class="sd">    {&#39;id&#39;: &#39;23_002&#39;}</span>
+<span class="sd">    &gt;&gt;&gt; parse("./data/Patient_23_002", "./data/Patient_{id}")</span>
+<span class="sd">    {'id': '23_002'}</span>
 
 <span class="sd">    &gt;&gt;&gt; # Reverse parsing</span>
-<span class="sd">    &gt;&gt;&gt; parse(&quot;./data/Patient_{id}&quot;, &quot;./data/Patient_23_002&quot;)</span>
-<span class="sd">    {&#39;id&#39;: &#39;23_002&#39;}</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; parse("./data/Patient_{id}", "./data/Patient_23_002")</span>
+<span class="sd">    {'id': '23_002'}</span>
+<span class="sd">    """</span>
     <span class="c1"># try:</span>
     <span class="c1">#     parsed = _parse(string_or_fstring, fstring_or_string)</span>
     <span class="c1">#     if parsed:</span>
@@ -201,7 +209,7 @@
             <span class="k">return</span> <span class="n">result</span>
     <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
-        <span class="c1"># logging.warning(f&quot;First attempt failed: {e}&quot;)</span>
+        <span class="c1"># logging.warning(f"First attempt failed: {e}")</span>
 
     <span class="c1"># Try reverse direction</span>
     <span class="k">try</span><span class="p">:</span>
@@ -210,14 +218,14 @@
             <span class="k">return</span> <span class="n">result</span>
     <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
-        <span class="c1"># logging.warning(f&quot;Second attempt failed: {e}&quot;)</span>
+        <span class="c1"># logging.warning(f"Second attempt failed: {e}")</span>
 
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Parsing failed in both directions: </span><span class="si">{</span><span class="s1">&#39; | &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Parsing failed in both directions: </span><span class="si">{</span><span class="s1">' | '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_parse</span><span class="p">(</span><span class="n">string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expression</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parse a string based on a given expression pattern.</span>
 
 <span class="sd">    Parameters</span>
@@ -237,31 +245,31 @@
 <span class="sd">    ValueError</span>
 <span class="sd">        If the string format does not match the given expression</span>
 <span class="sd">        If duplicate placeholders have inconsistent values</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Clean up inputs</span>
-    <span class="n">string</span> <span class="o">=</span> <span class="n">string</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;/./&quot;</span><span class="p">,</span> <span class="s2">&quot;/&quot;</span><span class="p">)</span>
+    <span class="n">string</span> <span class="o">=</span> <span class="n">string</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"/./"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">)</span>
     <span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">expression</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;f&quot;&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">expression</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">expression</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'f"'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">expression</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'"'</span><span class="p">):</span>
         <span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="n">expression</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">expression</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">):</span>
+    <span class="k">elif</span> <span class="n">expression</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">expression</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'"'</span><span class="p">):</span>
         <span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="n">expression</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">expression</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">):</span>
+    <span class="k">elif</span> <span class="n">expression</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"'"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">expression</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"'"</span><span class="p">):</span>
         <span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="c1"># Remove format specifiers from placeholders</span>
-    <span class="n">expression_clean</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;{(\w+):[^}]+}&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;{\1}&quot;</span><span class="p">,</span> <span class="n">expression</span><span class="p">)</span>
+    <span class="n">expression_clean</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"{(\w+):[^}]+}"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"{\1}"</span><span class="p">,</span> <span class="n">expression</span><span class="p">)</span>
 
     <span class="c1"># Extract placeholder names</span>
-    <span class="n">placeholders</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;{(\w+)}&quot;</span><span class="p">,</span> <span class="n">expression_clean</span><span class="p">)</span>
+    <span class="n">placeholders</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"{(\w+)}"</span><span class="p">,</span> <span class="n">expression_clean</span><span class="p">)</span>
 
     <span class="c1"># Create regex pattern</span>
-    <span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;{(\w+)}&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;([^/]+)&quot;</span><span class="p">,</span> <span class="n">expression_clean</span><span class="p">)</span>
+    <span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"{(\w+)}"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"([^/]+)"</span><span class="p">,</span> <span class="n">expression_clean</span><span class="p">)</span>
 
     <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">match</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;String format does not match expression: </span><span class="si">{</span><span class="n">string</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">expression</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"String format does not match expression: </span><span class="si">{</span><span class="n">string</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">expression</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
     <span class="n">groups</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span>
@@ -269,10 +277,10 @@
 
     <span class="k">for</span> <span class="n">placeholder</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">placeholders</span><span class="p">,</span> <span class="n">groups</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">placeholder</span> <span class="ow">in</span> <span class="n">result</span> <span class="ow">and</span> <span class="n">result</span><span class="p">[</span><span class="n">placeholder</span><span class="p">]</span> <span class="o">!=</span> <span class="n">value</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Inconsistent values for placeholder &#39;</span><span class="si">{</span><span class="n">placeholder</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Inconsistent values for placeholder '</span><span class="si">{</span><span class="n">placeholder</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
 
         <span class="c1"># Try to convert to int if it looks like a number</span>
-        <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
             <span class="n">result</span><span class="p">[</span><span class="n">placeholder</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">result</span><span class="p">[</span><span class="n">placeholder</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
@@ -280,17 +288,17 @@
     <span class="k">return</span> <span class="n">_DotDict</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="n">string</span> <span class="o">=</span> <span class="s2">&quot;./data/mat_tmp/Patient_23_002/Data_2010_07_31/Hour_12/UTC_12_02_00.mat&quot;</span>
-    <span class="n">expression</span> <span class="o">=</span> <span class="s2">&quot;./data/mat_tmp/Patient_</span><span class="si">{patient_id}</span><span class="s2">/Data_</span><span class="si">{YYYY}</span><span class="s2">_</span><span class="si">{MM}</span><span class="s2">_</span><span class="si">{DD}</span><span class="s2">/Hour_</span><span class="si">{HH}</span><span class="s2">/UTC_</span><span class="si">{HH}</span><span class="s2">_</span><span class="si">{mm}</span><span class="s2">_00.mat&quot;</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">string</span> <span class="o">=</span> <span class="s2">"./data/mat_tmp/Patient_23_002/Data_2010_07_31/Hour_12/UTC_12_02_00.mat"</span>
+    <span class="n">expression</span> <span class="o">=</span> <span class="s2">"./data/mat_tmp/Patient_</span><span class="si">{patient_id}</span><span class="s2">/Data_</span><span class="si">{YYYY}</span><span class="s2">_</span><span class="si">{MM}</span><span class="s2">_</span><span class="si">{DD}</span><span class="s2">/Hour_</span><span class="si">{HH}</span><span class="s2">/UTC_</span><span class="si">{HH}</span><span class="s2">_</span><span class="si">{mm}</span><span class="s2">_00.mat"</span>
     <span class="n">results</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">string</span><span class="p">,</span> <span class="n">expression</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+    <span class="n">console</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
 
     <span class="c1"># Inconsistent version</span>
-    <span class="n">string</span> <span class="o">=</span> <span class="s2">&quot;./data/mat_tmp/Patient_23_002/Data_2010_07_31/Hour_12/UTC_99_99_00.mat&quot;</span>
-    <span class="n">expression</span> <span class="o">=</span> <span class="s2">&quot;./data/mat_tmp/Patient_</span><span class="si">{patient_id}</span><span class="s2">/Data_</span><span class="si">{YYYY}</span><span class="s2">_</span><span class="si">{MM}</span><span class="s2">_</span><span class="si">{DD}</span><span class="s2">/Hour_</span><span class="si">{HH}</span><span class="s2">/UTC_</span><span class="si">{HH}</span><span class="s2">_</span><span class="si">{mm}</span><span class="s2">_00.mat&quot;</span>
+    <span class="n">string</span> <span class="o">=</span> <span class="s2">"./data/mat_tmp/Patient_23_002/Data_2010_07_31/Hour_12/UTC_99_99_00.mat"</span>
+    <span class="n">expression</span> <span class="o">=</span> <span class="s2">"./data/mat_tmp/Patient_</span><span class="si">{patient_id}</span><span class="s2">/Data_</span><span class="si">{YYYY}</span><span class="s2">_</span><span class="si">{MM}</span><span class="s2">_</span><span class="si">{DD}</span><span class="s2">/Hour_</span><span class="si">{HH}</span><span class="s2">/UTC_</span><span class="si">{HH}</span><span class="s2">_</span><span class="si">{mm}</span><span class="s2">_00.mat"</span>
     <span class="n">results</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">string</span><span class="p">,</span> <span class="n">expression</span><span class="p">)</span>  <span class="c1"># this should raise error</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+    <span class="n">console</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
 
 <span class="c1"># EOF</span>
 </pre></div>

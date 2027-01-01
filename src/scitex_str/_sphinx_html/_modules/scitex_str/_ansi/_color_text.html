@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._ansi._color_text &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._ansi._color_text &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -129,22 +133,22 @@
   <h1>Source code for scitex_str._ansi._color_text</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2024-11-02 04:00:36 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2024-11-02 04:00:36 (ywatanabe)"</span>
 <span class="c1"># File: ./scitex_repo/src/scitex/gen/_color_text.py</span>
 
 
 <div class="viewcode-block" id="color_text">
 <a class="viewcode-back" href="../../../api/scitex_str.html#scitex_str.color_text">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">color_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">&quot;green&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply ANSI color codes to text.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">color_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"green"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Apply ANSI color codes to text.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    text : str</span>
 <span class="sd">        The text to be colored.</span>
 <span class="sd">    c : str, optional</span>
-<span class="sd">        The color to apply. Available colors are &#39;red&#39;, &#39;green&#39;, &#39;yellow&#39;,</span>
-<span class="sd">        &#39;blue&#39;, &#39;magenta&#39;, &#39;cyan&#39;, &#39;white&#39;, and &#39;grey&#39; (default is &quot;green&quot;).</span>
+<span class="sd">        The color to apply. Available colors are 'red', 'green', 'yellow',</span>
+<span class="sd">        'blue', 'magenta', 'cyan', 'white', and 'grey' (default is "green").</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -153,28 +157,28 @@
 
 <span class="sd">    Example</span>
 <span class="sd">    -------</span>
-<span class="sd">    &gt;&gt;&gt; print(color_text(&quot;Hello, World!&quot;, &quot;blue&quot;))</span>
-<span class="sd">    # This will print &quot;Hello, World!&quot; in blue text</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; print(color_text("Hello, World!", "blue"))</span>
+<span class="sd">    # This will print "Hello, World!" in blue text</span>
+<span class="sd">    """</span>
     <span class="n">ANSI_COLORS</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;red&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[91m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;green&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[92m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;yellow&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[93m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;blue&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[94m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;magenta&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[95m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;cyan&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[96m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;white&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[97m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;grey&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[90m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;gray&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[90m&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;reset&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="se">\033</span><span class="s2">[0m&quot;</span><span class="p">,</span>
+        <span class="s2">"red"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[91m"</span><span class="p">,</span>
+        <span class="s2">"green"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[92m"</span><span class="p">,</span>
+        <span class="s2">"yellow"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[93m"</span><span class="p">,</span>
+        <span class="s2">"blue"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[94m"</span><span class="p">,</span>
+        <span class="s2">"magenta"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[95m"</span><span class="p">,</span>
+        <span class="s2">"cyan"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[96m"</span><span class="p">,</span>
+        <span class="s2">"white"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[97m"</span><span class="p">,</span>
+        <span class="s2">"grey"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[90m"</span><span class="p">,</span>
+        <span class="s2">"gray"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[90m"</span><span class="p">,</span>
+        <span class="s2">"reset"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[0m"</span><span class="p">,</span>
     <span class="p">}</span>
-    <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">&quot;tra&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">&quot;white&quot;</span><span class="p">]</span>
-    <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">&quot;val&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">&quot;green&quot;</span><span class="p">]</span>
-    <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">&quot;tes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">]</span>
+    <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">"tra"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">"white"</span><span class="p">]</span>
+    <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">"val"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">"green"</span><span class="p">]</span>
+    <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">"tes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">"red"</span><span class="p">]</span>
 
-    <span class="n">start_code</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">&quot;reset&quot;</span><span class="p">])</span>
-    <span class="n">end_code</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">&quot;reset&quot;</span><span class="p">]</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">start_code</span><span class="si">}{</span><span class="n">text</span><span class="si">}{</span><span class="n">end_code</span><span class="si">}</span><span class="s2">&quot;</span></div>
+    <span class="n">start_code</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">"reset"</span><span class="p">])</span>
+    <span class="n">end_code</span> <span class="o">=</span> <span class="n">ANSI_COLORS</span><span class="p">[</span><span class="s2">"reset"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">start_code</span><span class="si">}{</span><span class="n">text</span><span class="si">}{</span><span class="n">end_code</span><span class="si">}</span><span class="s2">"</span></div>
 
 
 

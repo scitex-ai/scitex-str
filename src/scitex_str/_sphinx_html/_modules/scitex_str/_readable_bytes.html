@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._readable_bytes &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._readable_bytes &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -129,21 +133,21 @@
   <h1>Source code for scitex_str._readable_bytes</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2024-11-02 04:06:54 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2024-11-02 04:06:54 (ywatanabe)"</span>
 <span class="c1"># File: ./scitex_repo/src/scitex/str/_readable_bytes.py</span>
 
 
 <div class="viewcode-block" id="readable_bytes">
 <a class="viewcode-back" href="../../api/scitex_str.html#scitex_str.readable_bytes">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">readable_bytes</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;B&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a number of bytes to a human-readable format.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">readable_bytes</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">"B"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert a number of bytes to a human-readable format.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    num : int</span>
 <span class="sd">        The number of bytes to convert.</span>
 <span class="sd">    suffix : str, optional</span>
-<span class="sd">        The suffix to append to the unit (default is &quot;B&quot; for bytes).</span>
+<span class="sd">        The suffix to append to the unit (default is "B" for bytes).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -153,17 +157,17 @@
 <span class="sd">    Example</span>
 <span class="sd">    -------</span>
 <span class="sd">    &gt;&gt;&gt; readable_bytes(1024)</span>
-<span class="sd">    &#39;1.0 KiB&#39;</span>
+<span class="sd">    '1.0 KiB'</span>
 <span class="sd">    &gt;&gt;&gt; readable_bytes(1048576)</span>
-<span class="sd">    &#39;1.0 MiB&#39;</span>
+<span class="sd">    '1.0 MiB'</span>
 <span class="sd">    &gt;&gt;&gt; readable_bytes(1073741824)</span>
-<span class="sd">    &#39;1.0 GiB&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">for</span> <span class="n">unit</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;Ki&quot;</span><span class="p">,</span> <span class="s2">&quot;Mi&quot;</span><span class="p">,</span> <span class="s2">&quot;Gi&quot;</span><span class="p">,</span> <span class="s2">&quot;Ti&quot;</span><span class="p">,</span> <span class="s2">&quot;Pi&quot;</span><span class="p">,</span> <span class="s2">&quot;Ei&quot;</span><span class="p">,</span> <span class="s2">&quot;Zi&quot;</span><span class="p">]:</span>
+<span class="sd">    '1.0 GiB'</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">unit</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"Ki"</span><span class="p">,</span> <span class="s2">"Mi"</span><span class="p">,</span> <span class="s2">"Gi"</span><span class="p">,</span> <span class="s2">"Ti"</span><span class="p">,</span> <span class="s2">"Pi"</span><span class="p">,</span> <span class="s2">"Ei"</span><span class="p">,</span> <span class="s2">"Zi"</span><span class="p">]:</span>
         <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1024.0</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;</span><span class="si">%3.1f</span><span class="s2"> </span><span class="si">%s%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">suffix</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">"</span><span class="si">%3.1f</span><span class="s2"> </span><span class="si">%s%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">suffix</span><span class="p">)</span>
         <span class="n">num</span> <span class="o">/=</span> <span class="mf">1024.0</span>
-    <span class="k">return</span> <span class="s2">&quot;</span><span class="si">%.1f</span><span class="s2"> </span><span class="si">%s%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s2">&quot;Yi&quot;</span><span class="p">,</span> <span class="n">suffix</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="s2">"</span><span class="si">%.1f</span><span class="s2"> </span><span class="si">%s%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s2">"Yi"</span><span class="p">,</span> <span class="n">suffix</span><span class="p">)</span></div>
 
 
 

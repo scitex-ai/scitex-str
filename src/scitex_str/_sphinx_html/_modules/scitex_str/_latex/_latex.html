@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._latex._latex &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._latex._latex &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -128,10 +132,10 @@
              
   <h1>Source code for scitex_str._latex._latex</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
-<span class="c1"># Time-stamp: &quot;2025-06-05 12:00:00 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2025-06-05 12:00:00 (ywatanabe)"</span>
 <span class="c1"># File: ./src/scitex/str/_latex.py</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">LaTeX formatting functions for string manipulation.</span>
 
 <span class="sd">Functionality:</span>
@@ -143,13 +147,13 @@
 <span class="sd">    LaTeX-formatted strings (wrapped in $...$)</span>
 <span class="sd">Prerequisites:</span>
 <span class="sd">    None (pure string formatting)</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <div class="viewcode-block" id="to_latex_style">
 <a class="viewcode-back" href="../../../api/scitex_str.html#scitex_str.to_latex_style">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">to_latex_style</span><span class="p">(</span><span class="n">str_or_num</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Convert string or number to LaTeX math mode format.</span>
 
 <span class="sd">    Parameters</span>
@@ -164,32 +168,32 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; to_latex_style(&#39;aaa&#39;)</span>
-<span class="sd">    &#39;$aaa$&#39;</span>
+<span class="sd">    &gt;&gt;&gt; to_latex_style('aaa')</span>
+<span class="sd">    '$aaa$'</span>
 
-<span class="sd">    &gt;&gt;&gt; to_latex_style(&#39;x^2&#39;)</span>
-<span class="sd">    &#39;$x^2$&#39;</span>
+<span class="sd">    &gt;&gt;&gt; to_latex_style('x^2')</span>
+<span class="sd">    '$x^2$'</span>
 
 <span class="sd">    &gt;&gt;&gt; to_latex_style(123)</span>
-<span class="sd">    &#39;$123$&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    '$123$'</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">str_or_num</span> <span class="ow">and</span> <span class="n">str_or_num</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">return</span> <span class="s2">""</span>
 
     <span class="n">string</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">str_or_num</span><span class="p">)</span>
 
     <span class="c1"># Avoid double-wrapping</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">string</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;$&quot;</span> <span class="ow">and</span> <span class="n">string</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;$&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">string</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"$"</span> <span class="ow">and</span> <span class="n">string</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"$"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">string</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;$</span><span class="si">{</span><span class="n">string</span><span class="si">}</span><span class="s2">$&quot;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"$</span><span class="si">{</span><span class="n">string</span><span class="si">}</span><span class="s2">$"</span></div>
 
 
 
 <div class="viewcode-block" id="add_hat_in_latex_style">
 <a class="viewcode-back" href="../../../api/scitex_str.html#scitex_str.add_hat_in_latex_style">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">add_hat_in_latex_style</span><span class="p">(</span><span class="n">str_or_num</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add LaTeX hat notation to string.</span>
 
 <span class="sd">    Parameters</span>
@@ -204,20 +208,20 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; add_hat_in_latex_style(&#39;aaa&#39;)</span>
-<span class="sd">    &#39;$\\hat{aaa}$&#39;</span>
+<span class="sd">    &gt;&gt;&gt; add_hat_in_latex_style('aaa')</span>
+<span class="sd">    '$\\hat{aaa}$'</span>
 
-<span class="sd">    &gt;&gt;&gt; add_hat_in_latex_style(&#39;x&#39;)</span>
-<span class="sd">    &#39;$\\hat{x}$&#39;</span>
+<span class="sd">    &gt;&gt;&gt; add_hat_in_latex_style('x')</span>
+<span class="sd">    '$\\hat{x}$'</span>
 
 <span class="sd">    &gt;&gt;&gt; add_hat_in_latex_style(1)</span>
-<span class="sd">    &#39;$\\hat{1}$&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    '$\\hat{1}$'</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">str_or_num</span> <span class="ow">and</span> <span class="n">str_or_num</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">return</span> <span class="s2">""</span>
 
-    <span class="n">hat_latex</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">&quot;\hat</span><span class="se">{{</span><span class="si">{</span><span class="n">str_or_num</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;$</span><span class="si">{</span><span class="n">hat_latex</span><span class="si">}</span><span class="s2">$&quot;</span></div>
+    <span class="n">hat_latex</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">"\hat</span><span class="se">{{</span><span class="si">{</span><span class="n">str_or_num</span><span class="si">}</span><span class="se">}}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"$</span><span class="si">{</span><span class="n">hat_latex</span><span class="si">}</span><span class="s2">$"</span></div>
 
 
 

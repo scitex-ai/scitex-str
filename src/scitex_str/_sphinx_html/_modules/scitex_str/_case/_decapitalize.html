@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._case._decapitalize &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._case._decapitalize &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -129,10 +133,10 @@
   <h1>Source code for scitex_str._case._decapitalize</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2024-11-02 11:25:00 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2024-11-02 11:25:00 (ywatanabe)"</span>
 <span class="c1"># File: ./scitex_repo/src/scitex/str/_decapitalize.py</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Functionality:</span>
 <span class="sd">    - Converts first character of string to lowercase</span>
 <span class="sd">Input:</span>
@@ -141,22 +145,22 @@
 <span class="sd">    - Modified string with lowercase first character</span>
 <span class="sd">Prerequisites:</span>
 <span class="sd">    - None</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <div class="viewcode-block" id="decapitalize">
 <a class="viewcode-back" href="../../../api/scitex_str.html#scitex_str.decapitalize">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">decapitalize</span><span class="p">(</span><span class="n">input_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converts first character of string to lowercase.</span>
+<span class="w">    </span><span class="sd">"""Converts first character of string to lowercase.</span>
 
 <span class="sd">    Example</span>
 <span class="sd">    -------</span>
-<span class="sd">    &gt;&gt;&gt; decapitalize(&quot;Hello&quot;)</span>
-<span class="sd">    &#39;hello&#39;</span>
-<span class="sd">    &gt;&gt;&gt; decapitalize(&quot;WORLD&quot;)</span>
-<span class="sd">    &#39;wORLD&#39;</span>
-<span class="sd">    &gt;&gt;&gt; decapitalize(&quot;&quot;)</span>
-<span class="sd">    &#39;&#39;</span>
+<span class="sd">    &gt;&gt;&gt; decapitalize("Hello")</span>
+<span class="sd">    'hello'</span>
+<span class="sd">    &gt;&gt;&gt; decapitalize("WORLD")</span>
+<span class="sd">    'wORLD'</span>
+<span class="sd">    &gt;&gt;&gt; decapitalize("")</span>
+<span class="sd">    ''</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -172,10 +176,10 @@
 <span class="sd">    ------</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        If input is not a string</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">input_string</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Input must be a string&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Input must be a string"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">input_string</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">input_string</span>
@@ -183,7 +187,7 @@
         <span class="k">return</span> <span class="n">input_string</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">+</span> <span class="n">input_string</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
 
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;String processing failed: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"String processing failed: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 

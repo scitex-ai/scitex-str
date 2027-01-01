@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._mask._mask_api_key &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._mask._mask_api &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -117,7 +121,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
-      <li class="breadcrumb-item active">scitex_str._mask._mask_api_key</li>
+      <li class="breadcrumb-item active">scitex_str._mask._mask_api</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -126,17 +130,45 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <h1>Source code for scitex_str._mask._mask_api_key</h1><div class="highlight"><pre>
+  <h1>Source code for scitex_str._mask._mask_api</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!./env/bin/python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2024-06-10 20:48:30 (ywatanabe)&quot;</span>
-<span class="c1"># /home/ywatanabe/proj/scitex/src/scitex/gen/_mask_api_key.py</span>
 
 
 <div class="viewcode-block" id="mask_api">
 <a class="viewcode-back" href="../../../api/scitex_str.html#scitex_str.mask_api">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">mask_api</span><span class="p">(</span><span class="n">api_key</span><span class="p">):</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">api_key</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2">****</span><span class="si">{</span><span class="n">api_key</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">:]</span><span class="si">}</span><span class="s2">&quot;</span></div>
+<span class="k">def</span><span class="w"> </span><span class="nf">mask_api</span><span class="p">(</span><span class="n">api_key</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mask an API key for secure display.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    api_key : str</span>
+<span class="sd">        The API key to mask.</span>
+<span class="sd">    n : int, optional</span>
+<span class="sd">        The most characters to show at each end. Default is 4.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The first and last characters around ``****``. Both ends together are</span>
+<span class="sd">        at most a quarter of the key. A key of fewer than 16 characters, or</span>
+<span class="sd">        ``n`` below 1, gives ``****`` alone.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; mask_api("abcdefghijklmnopqrstuvwxyz012345")</span>
+<span class="sd">    'abcd****2345'</span>
+<span class="sd">    &gt;&gt;&gt; mask_api("abcdefghijklmnopqrstuvwxyz012345", n=2)</span>
+<span class="sd">    'ab****45'</span>
+<span class="sd">    &gt;&gt;&gt; mask_api("abcdefghijklmnop")</span>
+<span class="sd">    'ab****op'</span>
+<span class="sd">    &gt;&gt;&gt; mask_api("abcdef")</span>
+<span class="sd">    '****'</span>
+<span class="sd">    """</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">api_key</span><span class="p">)</span> <span class="o">//</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">shown</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">api_key</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">16</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"****"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">api_key</span><span class="p">[:</span><span class="n">shown</span><span class="p">]</span><span class="si">}</span><span class="s2">****</span><span class="si">{</span><span class="n">api_key</span><span class="p">[</span><span class="o">-</span><span class="n">shown</span><span class="p">:]</span><span class="si">}</span><span class="s2">"</span></div>
 
 </pre></div>
 

@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._search._grep &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._search._grep &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -129,7 +133,7 @@
   <h1>Source code for scitex_str._search._grep</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Time-stamp: &quot;2024-11-02 04:05:41 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2024-11-02 04:05:41 (ywatanabe)"</span>
 <span class="c1"># File: ./scitex_repo/src/scitex/str/_grep.py</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -138,7 +142,7 @@
 <div class="viewcode-block" id="grep">
 <a class="viewcode-back" href="../../../api/scitex_str.html#scitex_str.grep">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">grep</span><span class="p">(</span><span class="n">str_list</span><span class="p">,</span> <span class="n">search_key</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Search for a key in a list of strings and return matching items.</span>
+<span class="w">    </span><span class="sd">"""Search for a key in a list of strings and return matching items.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -154,18 +158,18 @@
 
 <span class="sd">    Example</span>
 <span class="sd">    -------</span>
-<span class="sd">    &gt;&gt;&gt; grep([&#39;apple&#39;, &#39;banana&#39;, &#39;cherry&#39;], &#39;a&#39;)</span>
-<span class="sd">    [&#39;apple&#39;, &#39;banana&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; grep([&#39;cat&#39;, &#39;dog&#39;, &#39;elephant&#39;], &#39;e&#39;)</span>
-<span class="sd">    [&#39;elephant&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; grep(['apple', 'banana', 'cherry'], 'a')</span>
+<span class="sd">    ['apple', 'banana']</span>
+<span class="sd">    &gt;&gt;&gt; grep(['cat', 'dog', 'elephant'], 'e')</span>
+<span class="sd">    ['elephant']</span>
+<span class="sd">    """</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Example:</span>
-<span class="sd">        str_list = [&#39;apple&#39;, &#39;orange&#39;, &#39;apple&#39;, &#39;apple_juice&#39;, &#39;banana&#39;, &#39;orange_juice&#39;]</span>
-<span class="sd">        search_key = &#39;orange&#39;</span>
+<span class="sd">        str_list = ['apple', 'orange', 'apple', 'apple_juice', 'banana', 'orange_juice']</span>
+<span class="sd">        search_key = 'orange'</span>
 <span class="sd">        print(grep(str_list, search_key))</span>
-<span class="sd">        # ([1, 5], [&#39;orange&#39;, &#39;orange_juice&#39;])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        # ([1, 5], ['orange', 'orange_juice'])</span>
+<span class="sd">    """</span>
     <span class="n">matched_keys</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">indi</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">ii</span><span class="p">,</span> <span class="n">string</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">str_list</span><span class="p">):</span>

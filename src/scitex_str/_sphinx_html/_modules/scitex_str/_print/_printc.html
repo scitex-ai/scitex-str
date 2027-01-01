@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_str._print._printc &mdash; SciTeX Str v0.1.12</title>
+  <title>scitex_str._print._printc &mdash; SciTeX Str v0.1.15</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=297ad043"></script>
+      <script src="../../../_static/documentation_options.js?v=e2f3408e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +51,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development">Development</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#mask-api-keys">Mask API keys</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
@@ -129,27 +133,31 @@
   <h1>Source code for scitex_str._print._printc</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="c1"># Timestamp: &quot;2025-06-14 19:09:38 (ywatanabe)&quot;</span>
-<span class="c1"># File: /ssh:sp:/home/ywatanabe/proj/SciTeX-Code/src/scitex/str/_printc.py</span>
+<span class="c1"># Timestamp: "2025-06-14 19:09:38 (ywatanabe)"</span>
 <span class="c1"># ----------------------------------------</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="n">__FILE__</span> <span class="o">=</span> <span class="vm">__file__</span>
 <span class="n">__DIR__</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">__FILE__</span><span class="p">)</span>
 <span class="c1"># ----------------------------------------</span>
-<span class="c1"># Time-stamp: &quot;2024-11-24 17:01:23 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2024-11-24 17:01:23 (ywatanabe)"</span>
 
-<span class="n">THIS_FILE</span> <span class="o">=</span> <span class="s2">&quot;/home/ywatanabe/proj/scitex_repo/src/scitex/str/_printc.py&quot;</span>
 
-<span class="c1"># Time-stamp: &quot;2024-11-03 03:47:51 (ywatanabe)&quot;</span>
+<span class="c1"># Time-stamp: "2024-11-03 03:47:51 (ywatanabe)"</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">scitex_str._ansi</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_text</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">scitex_logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">slogging</span>
+
+<span class="c1"># PS-220: display surface via scitex-logging plain console (stdout,</span>
+<span class="c1"># byte-for-byte, no level prefix) instead of builtin print.</span>
+<span class="n">console</span> <span class="o">=</span> <span class="n">slogging</span><span class="o">.</span><span class="n">getPlainConsole</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="printc">
 <a class="viewcode-back" href="../../../api/scitex_str.html#scitex_str.printc">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">printc</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="n">char</span><span class="o">=</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">40</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Print a message surrounded by a character border.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">printc</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">char</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">40</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Print a message surrounded by a character border.</span>
 
 <span class="sd">    This function prints a given message surrounded by a border made of</span>
 <span class="sd">    a specified character. The border can be colored if desired.</span>
@@ -159,12 +167,12 @@
 <span class="sd">    message : str</span>
 <span class="sd">        The message to be printed inside the border.</span>
 <span class="sd">    char : str, optional</span>
-<span class="sd">        The character used to create the border (default is &quot;-&quot;).</span>
+<span class="sd">        The character used to create the border (default is "-").</span>
 <span class="sd">    n : int, optional</span>
 <span class="sd">        The width of the border (default is 40).</span>
 <span class="sd">    c : str, optional</span>
-<span class="sd">        The color of the border. Can be &#39;red&#39;, &#39;green&#39;, &#39;yellow&#39;, &#39;blue&#39;,</span>
-<span class="sd">        &#39;magenta&#39;, &#39;cyan&#39;, &#39;white&#39;, or &#39;grey&#39; (default is None, which means no color).</span>
+<span class="sd">        The color of the border. Can be 'red', 'green', 'yellow', 'blue',</span>
+<span class="sd">        'magenta', 'cyan', 'white', or 'grey' (default is None, which means no color).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -172,22 +180,22 @@
 
 <span class="sd">    Example</span>
 <span class="sd">    -------</span>
-<span class="sd">    &gt;&gt;&gt; print_block(&quot;Hello, World!&quot;, char=&quot;*&quot;, n=20, c=&quot;blue&quot;)</span>
+<span class="sd">    &gt;&gt;&gt; print_block("Hello, World!", char="*", n=20, c="blue")</span>
 <span class="sd">    ********************</span>
 <span class="sd">    * Hello, World!    *</span>
 <span class="sd">    ********************</span>
 
 <span class="sd">    Note: The actual output will be in green color.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">char</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">border</span> <span class="o">=</span> <span class="n">char</span> <span class="o">*</span> <span class="n">n</span>
-        <span class="n">text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="n">border</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">border</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">border</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">border</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
     <span class="k">if</span> <span class="n">c</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">color_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
+    <span class="n">console</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
 
 
 
